@@ -373,3 +373,25 @@ test.describe('Reference widget', () => {
 		await expect(widget.locator('img.image')).toBeVisible()
 	})
 })
+
+test.describe('Routes for users', () => {
+	test('answer a user who is not an admin, without a request token', async ({ page, request }) => {
+		// while memegen.link does not answer, each route waits for the 30 second timeout of the server's request
+		test.setTimeout(90_000)
+		// added by the admin through the provisioning API, so the test also runs with PLAYWRIGHT_BASE_URL
+		const user = { userId: `memegen-user-${Date.now()}`, password: `${crypto.randomUUID()}-Aa1` }
+		const added = await page.request.post('../ocs/v2.php/cloud/users', { headers: ocs, data: { userid: user.userId, password: user.password } })
+		expect(added.ok(), `adding the user: ${added.status()}`).toBe(true)
+		try {
+			await login(request, user)
+
+			// Neither route needs an admin or a request token.
+			// A route that needs an admin would answer 403, one that needs a request token 412.
+			// Both answers hold whether or not the server reaches memegen.link.
+			expect((await request.get('apps/memegen/search?term=doge')).status()).toBe(200)
+			expect((await request.get('apps/memegen/memes/not-a-meme')).status()).toBe(400)
+		} finally {
+			await page.request.delete(`../ocs/v2.php/cloud/users/${user.userId}`, { headers: ocs })
+		}
+	})
+})
