@@ -10,6 +10,8 @@ namespace OCA\Memegen\Controller;
 use OCA\Memegen\Service\MemegenService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;
@@ -25,13 +27,12 @@ class MemegenController extends Controller {
 	}
 
 	/**
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 *
 	 * @param string $memeId
 	 * @param array|null $captions
 	 * @return DataDisplayResponse
 	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function getMemeContent(string $memeId, ?array $captions): DataDisplayResponse {
 
 		$memeResponse = $this->memegenService->getMemeContent($memeId, $captions);
@@ -48,14 +49,13 @@ class MemegenController extends Controller {
 	}
 
 	/**
-	 * @NoAdminRequired
-	 * @NoCSRFRequired
-	 *
 	 * @param string|null $term Search term
 	 * @param int|null $offset Offset for cosecutive searches
 	 * @param int|null $limit The index of the last search result to return
 	 * @return DataResponse
 	 */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function search(?string $term = '', ?int $offset = null, ?int $limit = 20): DataResponse {
 
 		$memeResults = $this->memegenService->searchMemes($term, $offset ?? 0, $limit ?? 20);
