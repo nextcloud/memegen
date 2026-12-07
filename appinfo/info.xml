@@ -19,7 +19,7 @@
     <screenshot>https://github.com/nextcloud/memegen/assets/64466176/eb4e8244-d5f6-4408-9d85-6a0440c5b3b3</screenshot>
     <dependencies>
         <php min-version="8.2"/>
-        <nextcloud min-version="33" max-version="35"/>
+        <nextcloud min-version="33" max-version="36"/>
     </dependencies>
 
 </info>
