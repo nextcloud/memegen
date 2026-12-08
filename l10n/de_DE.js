@@ -10,7 +10,7 @@ OC.L10N.register(
     "Loading meme" : "Lade Meme",
     "Use this meme" : "Dieses Meme verwenden",
     "Loading memes" : "Lade Memes",
-    "Search memes" : "Nach Memes suchen",
+    "Search memes" : "Memes suchen",
     "Powered by Memegen.link" : "Unterstützt von Memegen.link",
     "Memegen meme picker" : "Memegen Meme-Auswahl",
     "Searching…" : "Suche …",
