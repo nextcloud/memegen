@@ -10,13 +10,25 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 2.1.0 - 2026-12-09
+
 ### Added
 
 - Added support for Nextcloud 36
 
 ### Changed
 
-- Use attributes instead of docblock annotations on the routes of the meme controller
+- Stop writing debug messages about deprecated annotations to the log
+- Update dependencies & translations
+
+### Removed
+
+- Nextcloud 33 support
+
+### Fixed
+
+- Show the "Searching…" and "No results" messages of the meme picker
+- Show the name of the meme in the link preview widget
 
 ## 2.0.2 - 2026-08-19
 
