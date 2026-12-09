@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Use attributes instead of docblock annotations on the routes of the meme controller
 
+### Removed
+
+- Nextcloud 33 support
+
 ## 2.0.2 - 2026-08-19
 
 ### Added

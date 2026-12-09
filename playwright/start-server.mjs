@@ -35,7 +35,7 @@ process.on('SIGTERM', () => stop())
 process.on('SIGINT', () => stop())
 
 try {
-	// BRANCH is the server branch to test against, e.g. master or stable33.
+	// BRANCH is the server branch to test against, e.g. master or stable34.
 	// Locally, a container that is still running is reused, whatever its branch, unless a newer server image was pulled.
 	const ip = await startNextcloud(process.env.BRANCH ?? 'master', true, { exposePort: 8081 })
 	await waitOnNextcloud(ip)
