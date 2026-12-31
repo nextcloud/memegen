@@ -12,7 +12,7 @@ OC.L10N.register(
     "Loading memes" : "Läser in memer",
     "Search memes" : "Sök efter memer",
     "Powered by Memegen.link" : "Drivs av Memegen.link",
-    "Memegen meme picker" : "Memegen-memväljare",
+    "Memegen meme picker" : "Memegen-väljare för memer",
     "Searching…" : "Söker…",
     "No results" : "Inga resultat",
     "No more memes" : "Inga fler memer",
